@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Year Countdown</title>
+
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
+
+        .permanent-marker-regular {
+            font-family: "Permanent Marker", cursive;
+            font-weight: 400;
+            font-style: normal;
+        }
+    </style>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: radial-gradient(circle at bottom, #020024, #090979, #000);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+
+        /* Stars background */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image:
+                radial-gradient(2px 2px at 20% 30%, white, transparent),
+                radial-gradient(2px 2px at 80% 40%, white, transparent),
+                radial-gradient(1px 1px at 50% 80%, white, transparent),
+                radial-gradient(1px 1px at 10% 60%, white, transparent);
+            animation: moveStars 60s linear infinite;
+        }
+
+        @keyframes moveStars {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-500px);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .countdown {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px 25px;
+            border-radius: 12px;
+            min-width: 100px;
+        }
+
+        .label {
+            display: block;
+            font-size: 2rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        #days,
+        #hours,
+        #minutes,
+        #seconds {
+            font-size: 5rem;
+        }
+
+        /* Fireworks */
+        .firework {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            animation: explode 1.2s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(25);
+                opacity: 0;
+            }
+        }
+
+        .happy {
+            font-size: 4rem;
+            color: gold;
+            animation: glow 1.5s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px gold;
+            }
+
+            to {
+                text-shadow: 0 0 30px orange;
+            }
+        }
+
+
+        /* Video hidden but used for text fill */
+        #textVideo {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.5;
+            /* invisible, but still usable */
+        }
+
+
+        .image-text {
+            font-size: 150px;
+            font-weight: 900;
+
+            /* Image inside text */
+            background-image: url("/images/gimage.jpg");
+            background-size: cover;
+            background-position: center;
+
+            /* Clip background to text */
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            /* Make text transparent */
+            color: transparent;
+
+            /* Optional for better look */
+            text-transform: uppercase;
+        }
+
+
+        .gold-text {
+            font-weight: bold;
+            text-align: center;
+
+            /* Gold gradient text */
+            background: linear-gradient(45deg,
+                    #ffd700,
+                    #fff2b0,
+                    #ffcc00,
+                    #ffd700);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            /* Animations */
+            animation:
+                goldShine 3s infinite linear,
+                blinkGlow 1.5s infinite alternate;
+        }
+
+        /* Shimmering gold animation */
+        @keyframes goldShine {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            100% {
+                background-position: 300% 50%;
+            }
+        }
+
+        /* Smooth Blinking Glow */
+        @keyframes blinkGlow {
+            0% {
+                opacity: 0.7;
+                text-shadow:
+                    0 0 5px rgba(255, 215, 0, 0.5),
+                    0 0 10px rgba(255, 215, 0, 0.5),
+                    0 0 20px rgba(255, 215, 0, 0.6);
+            }
+
+            25% {
+                opacity: 1;
+                text-shadow:
+                    0 0 10px rgba(255, 215, 0, 0.7),
+                    0 0 20px rgba(255, 215, 0, 0.8),
+                    0 0 40px rgba(255, 215, 0, 0.9);
+            }
+
+            50% {
+                opacity: 0.8;
+                text-shadow:
+                    0 0 8px rgba(255, 215, 0, 0.6),
+                    0 0 16px rgba(255, 215, 0, 0.7),
+                    0 0 32px rgba(255, 215, 0, 0.8);
+            }
+
+            75% {
+                opacity: 1;
+                text-shadow:
+                    0 0 12px rgba(255, 215, 0, 0.8),
+                    0 0 24px rgba(255, 215, 0, 0.9),
+                    0 0 48px rgba(255, 215, 0, 1);
+            }
+
+            100% {
+                opacity: 0.7;
+                text-shadow:
+                    0 0 5px rgba(255, 215, 0, 0.5),
+                    0 0 10px rgba(255, 215, 0, 0.5),
+                    0 0 20px rgba(255, 215, 0, 0.6);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <div class="container" style="flex-wrap: wrap;">
+        <img src="/images/aog2.png" alt="">
+    </div>
+
+    <div class="container">
+        <h1 id="title">Countdown to New Year 2026</h1>
+        <div class="countdown" id="countdown">
+            <div class="time-box"><span id="days">00</span><span style="color: red; font-weight: bold !important;" class="label">Days</span></div>
+            <div class="time-box"><span id="hours">00</span><span style="color: blue; font-weight: bold !important;" class="label">Hours</span></div>
+            <div class="time-box"><span id="minutes">00</span><span style="color: rgb(255, 208, 0); font-weight: bold !important;" class="label">Minutes</span></div>
+            <div class="time-box"><span id="seconds">00</span><span style="color: rgb(0, 200, 27); font-weight: bold !important;" class="label">Seconds</span></div>
+        </div>
+    </div>
+
+
+    <!-- Fireworks container -->
+    <div id="fireworks-container"
+        style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;">
+    </div>
+
+    <audio id="newYearSound" src="sounds/fireworksSound.mp3" preload="auto"></audio>
+
+    <script>
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const title = document.getElementById('title');
+        const countdownEl = document.getElementById('countdown');
+        const sound = document.getElementById('newYearSound');
+
+        function getNextNewYear() {
+            const now = new Date();
+            return new Date(now.getTime() + 5 * 1000); // 1 minute from now
+        }
+
+
+        const newYear = getNextNewYear();
+        let fireworksStarted = false;
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = newYear - now;
+
+            if (diff <= 0) {
+                if (!fireworksStarted) {
+                    fireworksStarted = true;
+                    celebrate();
+                }
+                return;
+            }
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / (1000 * 60)) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            daysEl.textContent = String(d).padStart(2, '0');
+            hoursEl.textContent = String(h).padStart(2, '0');
+            minutesEl.textContent = String(m).padStart(2, '0');
+            secondsEl.textContent = String(s).padStart(2, '0');
+        }
+
+
+        function celebrate() {
+            countdownEl.innerHTML = '';
+            title.innerHTML = '<span class="image-text gold-text permanent-marker-regular">Happy New Year 2026</span>';
+
+            setInterval(createFirework, 30);
+
+            startFireworks();
+
+            // ▶ Play sound
+            sound.volume = 0.8;
+            sound.play().catch(() => {
+                console.warn("Autoplay blocked until user interaction");
+            });
+        }
+
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            firework.style.left = Math.random() * window.innerWidth + 'px';
+            firework.style.top = Math.random() * window.innerHeight + 'px';
+            firework.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 60%)`;
+            document.body.appendChild(firework);
+
+            setTimeout(() => firework.remove(), 1200);
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+
+    <!-- Load fireworks-js from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/fireworks-js@2.x/dist/index.umd.js"></script>
+
+    <!-- Fireworks logic -->
+    <script src="fireworks.js"></script>
+    </head>
+
+
+    <!-- Video used as text fill -->
+    <video id="textVideo" autoplay muted loop playsinline>
+        <source src="/videos/gold-liquid.mp4" type="video/mp4">
+    </video>
+
+
+</body>
+
+</html>
